@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<Project Sdk="Microsoft.NET.Sdk">
+    <PropertyGroup>
+        <TargetFramework>net11.0</TargetFramework>
+        <IsAotCompatible>true</IsAotCompatible>
+        <Nullable>enable</Nullable>
+        <Platforms>AnyCPU</Platforms>
+        <NoWarn>$(NoWarn);1591</NoWarn>
+    </PropertyGroup>
+
+    <PropertyGroup>
+        <Description>A thread-safe utility for obtaining Databento's OpenApiClient singleton.</Description>
+        <Version Condition="'$(BUILD_VERSION)' == ''">11.0.0</Version>
+        <Version Condition="'$(BUILD_VERSION)' != ''">$(BUILD_VERSION)</Version>
+        <AssemblyName>Soenneker.Databento.OpenApiClientUtil</AssemblyName>
+        <PackageId>Soenneker.Databento.OpenApiClientUtil</PackageId>
+        <PackageTags>databento openapiclientutil historical equities market-data openapi kiota client util singleton databentoopenapiclientutil csharp dotnet c# .net</PackageTags>
+        <Copyright>Copyright © 2026 Jake Soenneker</Copyright>
+        <Authors>Jake Soenneker</Authors>
+        <Company>https://soenneker.com</Company>
+        <GenerateDocumentationFile>true</GenerateDocumentationFile>
+        <EmbedUntrackedSources>true</EmbedUntrackedSources>
+        <IncludeSymbols>true</IncludeSymbols>
+        <SymbolPackageFormat>snupkg</SymbolPackageFormat>
+        <IsPackable>true</IsPackable>
+        <PackageLicenseExpression>MIT</PackageLicenseExpression>
+        <PackageProjectUrl>https://github.com/soenneker/soenneker.databento.openapiclientutil</PackageProjectUrl>
+        <RepositoryUrl>https://github.com/soenneker/soenneker.databento.openapiclientutil</RepositoryUrl>
+        <RepositoryType>git</RepositoryType>
+        <RepositoryBranch>main</RepositoryBranch>
+        <PackageRequireLicenseAcceptance>false</PackageRequireLicenseAcceptance>
+        <PublishRepositoryUrl>true</PublishRepositoryUrl>
+        <LangVersion>latest</LangVersion>
+        <PackageReadmeFile>README.md</PackageReadmeFile>
+        <PackageIcon>icon.png</PackageIcon>
+        <ContinuousIntegrationBuild>true</ContinuousIntegrationBuild>
+        <PackageReleaseNotes Condition="'$(PACKAGE_RELEASE_NOTES)' != ''">$(PACKAGE_RELEASE_NOTES)</PackageReleaseNotes>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <None Include="..\..\README.md" Pack="true" PackagePath="\" />
+        <None Include="..\..\LICENSE" Pack="true" PackagePath="\" />
+        <None Include="..\..\icon.png" Pack="true" PackagePath="\" />
+    </ItemGroup>
+
+    <ItemGroup>
+        <ProjectReference Include="../../../soenneker.databento.httpclients/src/Soenneker.Databento.HttpClients/Soenneker.Databento.HttpClients.csproj" Condition="Exists('../../../soenneker.databento.httpclients/src/Soenneker.Databento.HttpClients/Soenneker.Databento.HttpClients.csproj')" />
+        <PackageReference Include="Soenneker.Databento.HttpClients" Version="11.0.1" Condition="!Exists('../../../soenneker.databento.httpclients/src/Soenneker.Databento.HttpClients/Soenneker.Databento.HttpClients.csproj')" />
+        <ProjectReference Include="../../../soenneker.databento.openapiclient/src/Soenneker.Databento.OpenApiClient/Soenneker.Databento.OpenApiClient.csproj" Condition="Exists('../../../soenneker.databento.openapiclient/src/Soenneker.Databento.OpenApiClient/Soenneker.Databento.OpenApiClient.csproj')" />
+        <PackageReference Include="Soenneker.Databento.OpenApiClient" Version="11.0.1" Condition="!Exists('../../../soenneker.databento.openapiclient/src/Soenneker.Databento.OpenApiClient/Soenneker.Databento.OpenApiClient.csproj')" />
+        <PackageReference Include="Soenneker.Utils.AsyncSingleton" Version="11.0.934" />
+    </ItemGroup>
+</Project>
