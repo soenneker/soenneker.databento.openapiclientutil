@@ -49,6 +49,6 @@
         <PackageReference Include="Soenneker.Databento.HttpClients" Version="11.0.1" Condition="!Exists('../../../soenneker.databento.httpclients/src/Soenneker.Databento.HttpClients/Soenneker.Databento.HttpClients.csproj')" />
         <ProjectReference Include="../../../soenneker.databento.openapiclient/src/Soenneker.Databento.OpenApiClient/Soenneker.Databento.OpenApiClient.csproj" Condition="Exists('../../../soenneker.databento.openapiclient/src/Soenneker.Databento.OpenApiClient/Soenneker.Databento.OpenApiClient.csproj')" />
         <PackageReference Include="Soenneker.Databento.OpenApiClient" Version="11.0.1" Condition="!Exists('../../../soenneker.databento.openapiclient/src/Soenneker.Databento.OpenApiClient/Soenneker.Databento.OpenApiClient.csproj')" />
-        <PackageReference Include="Soenneker.Utils.AsyncSingleton" Version="11.0.934" />
+        <PackageReference Include="Soenneker.Utils.AsyncSingleton" Version="11.0.935" />
     </ItemGroup>
 </Project>
